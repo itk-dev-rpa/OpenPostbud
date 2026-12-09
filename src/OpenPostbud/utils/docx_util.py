@@ -3,7 +3,7 @@
 from io import BytesIO
 import logging
 
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 import requests
 
 
