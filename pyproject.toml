@@ -23,7 +23,7 @@ dependencies = [
     "python_serviceplatformen>=3.2,<4",
     "passlib>=1.7",
     "PyJWT>=2.10",
-    "docxtpl>=0.20.2",
+    "docform>=1.1.0",
 ]
 
 [project.urls]
