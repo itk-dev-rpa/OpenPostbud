@@ -4,8 +4,6 @@ networks:
   app:
     driver: bridge
     internal: false
-  qdrantnet:
-    external: true
 
 services:
   nginx:
