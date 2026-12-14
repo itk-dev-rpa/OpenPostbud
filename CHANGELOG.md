@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Render docx templates in a Jinja sandbox, so that a template cannot run code.
+- Escape merge values, so that values with `&` or `<` show correctly in letters.
+
 ### Changed
 
 - Updated the README: Gotenberg, NemSMS, the missing OIDC variables, the certificate path and the cleanup cron job.

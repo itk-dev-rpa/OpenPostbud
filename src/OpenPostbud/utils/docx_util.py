@@ -4,7 +4,13 @@ from io import BytesIO
 import logging
 
 from docxtpl import DocxTemplate
+from jinja2.sandbox import SandboxedEnvironment
 import requests
+
+# Users upload the templates, so do not trust them. The sandbox stops template code
+# that tries to get access to Python internals. Autoescape makes values with "&" or "<"
+# into valid XML.
+JINJA_ENV = SandboxedEnvironment(autoescape=True)
 
 
 def get_merge_fields(word_template: bytes) -> list[str]:
@@ -17,7 +23,7 @@ def get_merge_fields(word_template: bytes) -> list[str]:
         A sorted list of merge field names.
     """
     template = DocxTemplate(BytesIO(word_template))
-    fields = template.get_undeclared_template_variables()
+    fields = template.get_undeclared_template_variables(jinja_env=JINJA_ENV)
     return sorted(list(fields))
 
 
@@ -34,7 +40,7 @@ def merge_word_file(word_template: bytes, field_data: dict[str, str]) -> bytes:
     merged_template = BytesIO()
 
     template = DocxTemplate(BytesIO(word_template))
-    template.render(field_data)
+    template.render(field_data, jinja_env=JINJA_ENV)
     template.save(merged_template)
 
     return merged_template.getvalue()
