@@ -19,6 +19,8 @@ OpenPostbud is split into two logical parts: The web app and the task workers.
 The web app is the frontend presented to the user. The workers run in separate processes
 performing any queued up shipment or registration tasks.
 
+The user documentation (in Danish) is at <https://itk-dev-rpa.github.io/OpenPostbud-docs/>.
+
 ## Installation
 
 OpenPostbud comes with a Docker compose file that will install and start all necessary processes.
