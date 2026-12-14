@@ -13,9 +13,13 @@ A shipment can be sent in one of three ways, chosen by the user when the shipmen
 - **Digital med fysisk fallback**: Sent as Digital Post if the recipient is registered for it, otherwise
   sent as physical mail. The channel each individual letter was sent through is recorded and shown in the UI.
 
+OpenPostbud can also send NemSMS messages through Serviceplatformen.
+
 OpenPostbud is split into two logical parts: The web app and the task workers.
 The web app is the frontend presented to the user. The workers run in separate processes
 performing any queued up shipment or registration tasks.
+
+The user documentation (in Danish) is at <https://itk-dev-rpa.github.io/OpenPostbud-docs/>.
 
 ## Installation
 
@@ -24,11 +28,20 @@ OpenPostbud comes with a Docker compose file that will install and start all nec
 Remember to create a `.env` file with all needed environment variables.
 See below for explanations as well as `.env.example`.
 
-### Libre Office
+### Gotenberg
 
-OpenPostbud uses Libre Office to convert docx files to pdf.
-It does so by calling the Libre Office executable in the command line.
-This is automatically installed by Docker.
+OpenPostbud uses [Gotenberg](https://gotenberg.dev/) to convert docx files to pdf.
+The Docker compose file starts the `gotenberg` service. The app sends the files to `http://gotenberg:3000`.
+Thus, the conversion works only in the Docker compose network.
+
+### Cleanup of old data
+
+The `OpenPostbud database_cleanup` command deletes the shipments and the registration jobs that are older
+than their lifetime. Nothing runs this command automatically. On a server, run it from cron:
+
+```shell
+0 2 * * * cd /path/to/openpostbud && idc exec app OpenPostbud database_cleanup >> database_cleanup.log 2>&1
+```
 
 ## Environment variables
 
@@ -44,6 +57,9 @@ OpenPostbud needs the following environment variables set:
 | client_secret                  | OIDC client secret                                                         | String                  |         |
 | discovery_url                  | OIDC discovery url                                                         | URL                     |         |
 | redirect_url                   | OIDC redirect url                                                          | URL                     |         |
+| jwt_leeway                     | The number of seconds of leeway for the expiry check of OIDC tokens        | Number                  |         |
+| admin_role_name                | The OIDC role that gives admin access                                      | String                  |         |
+| user_role_name                 | The OIDC role for users                                                    | String                  |         |
 | auth_lifetime_seconds          | How long a user session is valid                                           | integer                 |         |
 | shipment_lifetime_days         | How long a shipment should be kept in the database after creation          | integer                 |         |
 | registration_job_lifetime_days | How long a registration task should be kept in the database after creation | integer                 |         |
@@ -51,12 +67,13 @@ OpenPostbud needs the following environment variables set:
 
 ### Workers
 
-The shipment, registration and message broker workers need the following environment variables set:
+The shipment, NemSMS, registration and message broker workers need the following environment variables set.
+The NemSMS worker uses the settings of the shipment worker.
 
 | Name                             | description                                                               | Type        | Default |
 | -------------------------------- | ------------------------------------------------------------------------- | ----------- | ------- |
 | cvr                              | The CVR number of the organisation                                        | String      |         |
-| kombit_cert_path                 | The absolute path to the certificate file used for Service Platformen     | Path string |         |
+| kombit_cert_path                 | Path to the Service Platformen certificate. Absolute or from `/app`       | Path string |         |
 | Kombit_test_env                  | Whether to use the test environment of Service Platformen                 | boolean     |         |
 | registration_worker_sleep_time   | The number of seconds for the registration worker to idle                 | Integer     |         |
 | shipment_worker_sleep_time       | The number of seconds for the shipment worker to idle                     | Integer     |         |

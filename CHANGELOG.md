@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the README: Gotenberg, NemSMS, the missing OIDC variables, the certificate path and the cleanup cron job.
+- Added a link to the user documentation in the README.
+- Removed the unused `qdrantnet` network and `./ui` mount from `docker-compose.server.yml`.
+
 ## [0.4.0]
 
 ### Changed
