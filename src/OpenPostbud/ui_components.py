@@ -127,6 +127,7 @@ async def info_popup(information: str):
         await dialog
 
 
+# pylint: disable-next=too-many-ancestors
 class DisableButton(ui.button):
     """An extension of ui.button that turns grey when disabled."""
     def _handle_enabled_change(self, enabled: bool) -> None:

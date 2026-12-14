@@ -19,6 +19,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Made shipment_id nullable in letters db table.
 - Api users can not be deleted if any letters are attached to them.
 - Added indexes to the letters, nemsms messages and registration tasks db tables.
+## [0.4.0]
+
+### Changed
+
+- Bumped required Python version to 3.14.
+- Upgraded all dependencies to their latest versions.
+
+## [0.3.1]
+
+### Fixed
+
+- Fixed null-pointer error in js script when fetching attached files.
 
 ## [0.3.0]
 
@@ -67,7 +79,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release
 
-[Unreleased]: https://github.com/itk-dev-rpa/OpenPostbud/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/itk-dev-rpa/OpenPostbud/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/itk-dev-rpa/OpenPostbud/releases/tag/0.4.0
+[0.3.1]: https://github.com/itk-dev-rpa/OpenPostbud/releases/tag/0.3.1
 [0.3.0]: https://github.com/itk-dev-rpa/OpenPostbud/releases/tag/0.3.0
 [0.2.0]: https://github.com/itk-dev-rpa/OpenPostbud/releases/tag/0.2.0
 [0.1.0]: https://github.com/itk-dev-rpa/OpenPostbud/releases/tag/0.1.0
