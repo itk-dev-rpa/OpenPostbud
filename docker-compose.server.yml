@@ -4,8 +4,6 @@ networks:
   app:
     driver: bridge
     internal: false
-  qdrantnet:
-    external: true
 
 services:
   nginx:
@@ -21,7 +19,6 @@ services:
     volumes:
       - ./.docker/templates:/etc/nginx/templates:ro
       - ./.docker/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./ui:/app
     environment:
       NGINX_WEB_ROOT: /app
       NGINX_PORT: 8080
