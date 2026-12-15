@@ -105,6 +105,10 @@ Some sensitive columns in the database are encrypted using AES.
 
 The OpenPostbud web app uses OIDC to authenticate users.
 
+The OIDC callback path is `/auth/callback`. For example, if the site is at `https://openpostbud.example.org`,
+set `redirect_url` to `https://openpostbud.example.org/auth/callback`. Register the same URL as a redirect URI on the
+identity provider.
+
 Admins can use the CLI command `OpenPostbud admin_access` to get a single-use login URL.
 
 ## Development
