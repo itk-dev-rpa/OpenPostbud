@@ -81,8 +81,17 @@ def auth_page(code: str, state: str):
         timeout=30
     )
 
-    token_data = token_response.json()
+    try:
+        token_data = token_response.json()
+    except ValueError:
+        token_data = {}
+
     token = token_data.get("id_token")
+    if not token_response.ok or not token:
+        error = token_data.get("error", f"HTTP {token_response.status_code}")
+        description = token_data.get("error_description", "No id_token in token response")
+        raise HTTPException(502, f"Token request failed: {error}: {description}")
+
     data = _decode_jwt(token, discovery_data)
 
     _validate_oidc_value(data["nonce"], OIDC_NONCE_KEY)
