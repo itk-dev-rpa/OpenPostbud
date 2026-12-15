@@ -118,6 +118,6 @@ def get_letter(letter_id: str) -> LetterDetail:
         shipment_id=letter.shipment_id,
         recipient_id=letter.recipient_id,
         status=letter.status,
-        merge_fields=json.loads(letter.field_data),
+        merge_fields=json.loads(letter.field_data) if letter.field_data else None,
         letter_pdf=pdf_64
     )
