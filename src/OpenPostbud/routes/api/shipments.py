@@ -2,6 +2,7 @@
 
 from datetime import datetime
 import base64
+import json
 
 from fastapi import APIRouter, status
 from fastapi.exceptions import HTTPException
@@ -38,6 +39,7 @@ class LetterDetail(BaseModel):
     shipment_id: str
     recipient_id: str
     status: str
+    merge_fields: dict[str, str]
     letter_pdf: str = Field(description="Base64-encoded file contents.")
 
 
@@ -116,5 +118,6 @@ def get_letter(letter_id: str) -> LetterDetail:
         shipment_id=letter.shipment_id,
         recipient_id=letter.recipient_id,
         status=letter.status,
+        merge_fields=json.loads(letter.field_data) if letter.field_data else None,
         letter_pdf=pdf_64
     )
