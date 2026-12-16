@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Made shipment_id nullable in letters db table.
 - Api users can not be deleted if any letters are attached to them.
 - Added indexes to the letters, nemsms messages and registration tasks db tables.
+- Updated the README: Gotenberg, NemSMS, the missing OIDC variables, the certificate path and the cleanup cron job.
+- Added a link to the user documentation in the README.
+- Removed the unused `qdrantnet` network and `./ui` mount from `docker-compose.server.yml`
+
+### Fixed
+
+- Render docx templates in a Jinja sandbox, so that a template cannot run code.
+- Escape merge values, so that values with `&` or `<` show correctly in letters.
+
 ## [0.4.0]
 
 ### Changed
