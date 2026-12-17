@@ -28,6 +28,29 @@ OpenPostbud comes with a Docker compose file that will install and start all nec
 Remember to create a `.env` file with all needed environment variables.
 See below for explanations as well as `.env.example`.
 
+### Install on a new server
+
+Do these steps to install OpenPostbud on a new server:
+
+1. Clone the repository on the server.
+2. Copy `.env.example` to `.env`. Set all the variables. See [Environment variables](#environment-variables).
+3. Generate a new Fernet key for `database_storage_secret`. Do not use the key from a different installation.
+4. Put the Service Platformen certificate in `./certs/`. Set `kombit_cert_path` to the certificate, for example
+   `certs/Certificate.pem`.
+5. Register the redirect URL of the app on the identity provider. See [Authentication](#authentication).
+6. Start the stack with `docker-compose.server.yml`. The `database_migration` service creates `database.db`.
+7. Get a login URL for the first admin with `OpenPostbud admin_access` in the `app` container.
+8. Add the cron job for the cleanup. See [Cleanup of old data](#cleanup-of-old-data).
+
+The app keeps its data in the root of the checkout:
+
+- `database.db`: the SQLite database.
+- `OpenPostbud_document_storage/`: the letters and the attachments of the shipments.
+- `failed_messages/`: the messages from the message broker that the worker could not process.
+
+To move an installation to a new server, copy these files and folders. Use the same `database_storage_secret`.
+If the key is different, the app cannot decrypt the encrypted columns.
+
 ### Gotenberg
 
 OpenPostbud uses [Gotenberg](https://gotenberg.dev/) to convert docx files to pdf.
