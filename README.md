@@ -35,6 +35,12 @@ Do these steps to install OpenPostbud on a new server:
 1. Clone the repository on the server.
 2. Copy `.env.example` to `.env`. Set all the variables. See [Environment variables](#environment-variables).
 3. Generate a new Fernet key for `database_storage_secret`. Do not use the key from a different installation.
+
+   ```shell
+   docker compose run --rm --no-deps app python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+   ```
+
+   The `--no-deps` option prevents the start of `database_migration`, because that service needs the key.
 4. Put the Service Platformen certificate in `./certs/`. Set `kombit_cert_path` to the certificate, for example
    `certs/Certificate.pem`.
 5. Register the redirect URL of the app on the identity provider. See [Authentication](#authentication).
